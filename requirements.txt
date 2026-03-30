@@ -1,0 +1,6 @@
+flask
+joblib
+torch
+scikit-learn
+sentence-transformers
+numpy

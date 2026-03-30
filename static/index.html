@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astra AI | World First Ayurvedic Medical Intelligence</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 1. Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Astra AI</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <span class="nav-label">Apothecary</span>
+                <div class="nav-item active">
+                    <span>Diagnostic Engine</span>
+                </div>
+                <div class="nav-item">
+                    <span>Remedy Library</span>
+                </div>
+                <div class="nav-item">
+                    <span>Clinical Insights</span>
+                </div>
+                
+                <span class="nav-label" style="margin-top: 40px;">Patient Care</span>
+                <div class="nav-item">
+                    <span>Consultation History</span>
+                </div>
+                <div class="nav-item">
+                    <span>Dietary Rituals</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-status">
+                <div class="status-msg">
+                    <span class="dot"></span>
+                    <span>Vedic Engine v5.0 Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 2. Main Dashboard -->
+        <main class="main-dashboard">
+            <header class="top-bar">
+                <div class="header-title">
+                    <h2 class="display-text">Digital Apothecary</h2>
+                    <p>Fusing Swiss Precision with Ancient Indian Wisdom</p>
+                </div>
+                <div class="header-actions">
+                    <div class="btn-icon">🔔</div>
+                    <div class="btn-icon">⚙️</div>
+                </div>
+            </header>
+
+            <section class="diagnostic-container">
+                <!-- Chat Area -->
+                <div class="chat-area">
+                    <div class="chat-messages" id="chatViewport">
+                        <div class="message assistant">
+                            <div class="bubble">
+                                Namaste! (નમસ્તે!) <br><br>
+                                I am <strong>Astra</strong>, the world's first Ayurvedic Intelligence Engine. 
+                                <br><br>
+                                Please describe your symptoms in detail. I am trained to understand English, Hindi, and Gujarati medical nuances.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="input-container">
+                        <div class="input-group">
+                            <input type="text" id="userInput" placeholder="Search symptoms (e.g., 'Burning stomach' or 'Sar dard')..." autocomplete="off">
+                            <button id="sendBtn" class="send-btn">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Nature's Prescription -->
+                <div class="remedy-panel">
+                    <div class="panel-section">
+                        <h3>🌿 Nature's Prescription</h3>
+                        <div id="remedyList">
+                            <div class="remedy-card">
+                                <h4>Awaiting Diagnosis...</h4>
+                                <p>Describe your condition to receive personalized Ayurvedic remedies and dietary rituals.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-section" style="background-color: var(--surface-variant); color: var(--text-main);">
+                        <h3 style="color: var(--primary);">✨ Daily Rituals</h3>
+                        <div class="remedy-card" style="background-color: rgba(0,0,0,0.03);">
+                            <h4 style="color: var(--primary);">Solar Inhalation</h4>
+                            <p style="color: var(--text-muted);">Deep breathing in direct sunlight for 10 minutes to balance Agni.</p>
+                        </div>
+                        <div class="remedy-card" style="background-color: rgba(0,0,0,0.03);">
+                            <h4 style="color: var(--primary);">Ginger-Infused Sip</h4>
+                            <p style="color: var(--text-muted);">Boil 1 inch ginger in water; sip throughout the day to boost Ojas.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="disclaimer">
+                Astra Medical AI is a high-precision informational engine. It is not a replacement for a clinical physician's diagnosis.
+            </footer>
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

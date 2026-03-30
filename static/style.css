@@ -1,0 +1,334 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+:root {
+  /* The Digital Apothecary Palette */
+  --surface: #f9f9f8;
+  --surface-low: #f3f4f3;
+  --surface-lowest: #ffffff;
+  --surface-variant: #e1e3e2;
+  
+  --primary: #183b1e;
+  --primary-container: #2f5233;
+  --on-primary: #ffffff;
+  
+  --secondary: #735c00;
+  --secondary-container: #fed65b;
+  --on-secondary: #ffffff;
+  
+  --text-main: #191c1c;
+  --text-muted: #424841;
+  
+  --shadow-ambient: 0 20px 40px rgba(25, 28, 28, 0.06);
+  --glass-bg: rgba(249, 249, 248, 0.7);
+  --glass-blur: 15px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--surface);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+h1, h2, h3, .display-text {
+  font-family: 'Manrope', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  background-color: var(--surface);
+}
+
+/* 1. Sidebar: Elegant Minimal Navigation */
+.sidebar {
+  width: 300px;
+  background-color: var(--surface-low);
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 64px;
+}
+
+.logo-icon {
+  font-size: 24px;
+}
+
+.logo h1 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.nav-menu {
+  flex-grow: 1;
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  display: block;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.nav-item:hover {
+  opacity: 0.7;
+}
+
+.nav-item.active {
+  color: var(--primary);
+}
+
+.nav-item.active::before {
+  content: '';
+  width: 4px;
+  height: 16px;
+  background-color: var(--secondary);
+  border-radius: 2px;
+  position: absolute;
+  left: 0;
+}
+
+/* 2. Main Dashboard: The Digital Workspace */
+.main-dashboard {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.top-bar {
+  padding: 40px 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title h2 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.header-title p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.btn-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--surface-lowest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-ambient);
+  cursor: pointer;
+}
+
+/* 3. Diagnostic Viewport */
+.diagnostic-container {
+  flex-grow: 1;
+  padding: 0 64px;
+  display: flex;
+  gap: 32px;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.chat-area {
+  flex: 2;
+  background-color: var(--surface-low);
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-messages {
+  flex-grow: 1;
+  padding: 40px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.message {
+  max-width: 85%;
+  animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.assistant { align-self: flex-start; }
+.user { align-self: flex-end; }
+
+.bubble {
+  padding: 20px 24px;
+  border-radius: 24px;
+  font-size: 15px;
+}
+
+.user .bubble {
+  background-color: var(--primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+.assistant .bubble {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  color: var(--text-main);
+  box-shadow: var(--shadow-ambient);
+  border-bottom-left-radius: 4px;
+  border-left: 3px solid var(--primary);
+}
+
+.input-container {
+  padding: 24px 40px;
+  background-color: var(--surface-lowest);
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+#userInput {
+  flex-grow: 1;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--surface-variant);
+  transition: border-color 0.3s;
+}
+
+#userInput:focus {
+  border-color: var(--secondary);
+}
+
+.send-btn {
+  background: linear-gradient(135deg, var(--secondary), #dec05e);
+  color: var(--primary);
+  border: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 16px rgba(115, 92, 0, 0.2);
+  transition: transform 0.2s;
+}
+
+.send-btn:hover {
+  transform: scale(1.05);
+}
+
+/* 4. Right Panel: Nature's Prescription */
+.remedy-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.panel-section {
+  background-color: var(--primary-container);
+  color: white;
+  padding: 32px;
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-ambient);
+}
+
+.panel-section h3 {
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--secondary-container);
+}
+
+.remedy-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 16px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.remedy-card h4 {
+  color: var(--secondary-container);
+  font-size: 16px;
+}
+
+.remedy-card p {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.disclaimer {
+  padding: 0 64px 32px;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface-variant); border-radius: 10px; }
